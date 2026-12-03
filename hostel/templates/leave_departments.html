@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Department</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7fb;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 15px;
+        }
+
+        .sidebar-header .icon {
+            font-size: 26px;
+        }
+
+        .sidebar-header .title {
+            letter-spacing: 1px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 12px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar ul li a:hover,
+        .sidebar ul li a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 240px;
+            padding: 40px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        /* CARDS */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            width: 200px;
+            padding: 25px;
+            border-radius: 12px;
+            background: white;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #2c3e50;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: #22c55e;
+            color: white;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: #2c3e50;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="sidebar-header">
+        <span class="icon">⚙</span>
+        <span class="title">Admin Panel</span>
+    </div>
+
+    <ul>
+        <li><a href="{% url 'admin_dashboard' %}">📊 Dashboard</a></li>
+        <li><a href="{% url 'mark_attendance' %}">📝 Attendance</a></li>
+        <li><a href="{% url 'room_info' %}">🏠 Room Info</a></li>
+        <li><a href="{% url 'leave_requests' %}" class="active">📄 Leave Requests</a></li>
+        <li><a href="{% url 'fees_admin' %}">💰 Fees</a></li>
+        <li><a href="{% url 'outing_admin' %}">🚪 Outing</a></li>
+        <li><a href="{% url 'feedback_admin' %}">💬 Feedback</a></li>
+        <li><a href="{% url 'bulk_upload' %}">📤 Bulk Upload</a></li>
+        <li><a href="{% url 'bulk_delete' %}" >🗑 Bulk Delete </a></li>
+        <li><a href="{% url 'logout' %}">🚪Logout</a></li>
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h2>📂 Select Department</h2>
+
+    <div class="card-container">
+        {% for dept in departments %}
+            <a href="{% url 'leave_requests' %}?dept={{ dept }}" class="card">
+                {{ dept }}
+            </a>
+        {% empty %}
+            <p>No departments found.</p>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back</a>
+
+</div>
+
+</body>
+</html>

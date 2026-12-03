@@ -1,0 +1,319 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Fees</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Segoe UI', sans-serif;
+            background:#f4f7fb;
+        }
+
+        .container{
+            display:flex;
+            min-height:100vh;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#2c3e50;
+            color:white;
+            padding:22px 18px;
+            position:fixed;
+            top:0;
+            left:0;
+            overflow-y:auto;
+        }
+
+        .sidebar h2{
+            text-align:center;
+            margin-bottom:32px;
+            font-size:26px;
+            font-weight:700;
+            color:white;
+        }
+
+        .sidebar ul{
+            list-style:none;
+            padding:0;
+            margin:0;
+        }
+
+        .sidebar ul li{
+            margin-bottom:10px;
+        }
+
+        .sidebar ul li a{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:13px 15px;
+            color:#ecf0f1;
+            text-decoration:none;
+            border-radius:12px;
+            transition:0.3s;
+            font-size:16px;
+            font-weight:500;
+        }
+
+        .sidebar ul li a:hover{
+            background:#34495e;
+            transform:translateX(5px);
+        }
+
+        .sidebar ul li a.active{
+            background:#34495e;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* ================= MAIN ================= */
+
+        .main{
+            margin-left:250px;
+            width:calc(100% - 250px);
+            padding:35px;
+        }
+
+        .main h2{
+            margin-bottom:25px;
+            color:#2c3e50;
+        }
+
+        /* ================= SUMMARY ================= */
+
+        .summary{
+            display:flex;
+            gap:20px;
+            margin-bottom:30px;
+            flex-wrap:wrap;
+        }
+
+        .box{
+            flex:1;
+            min-width:220px;
+            background:white;
+            padding:25px;
+            border-radius:16px;
+            box-shadow:0 5px 18px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+
+        .box:hover{
+            transform:translateY(-5px);
+        }
+
+        .box h3{
+            color:#666;
+            margin-bottom:10px;
+            font-size:18px;
+        }
+
+        .box p{
+            font-size:28px;
+            font-weight:bold;
+            color:#2c3e50;
+        }
+
+        /* ================= FEES CARD ================= */
+
+        .card{
+            background:white;
+            padding:22px;
+            border-radius:16px;
+            margin-bottom:18px;
+            box-shadow:0 5px 18px rgba(0,0,0,0.08);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-3px);
+        }
+
+        .amount{
+            font-size:20px;
+            font-weight:600;
+            color:#2c3e50;
+        }
+
+        .status{
+            padding:8px 18px;
+            border-radius:30px;
+            color:white;
+            font-size:13px;
+            font-weight:600;
+        }
+
+        .Paid{
+            background:#27ae60;
+        }
+
+        .Pending{
+            background:#e74c3c;
+        }
+
+        .empty{
+            text-align:center;
+            color:gray;
+            margin-top:30px;
+            font-size:16px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:768px){
+
+            .sidebar{
+                display:none;
+            }
+
+            .main{
+                margin-left:0;
+                width:100%;
+                padding:20px;
+            }
+
+            .summary{
+                flex-direction:column;
+            }
+
+            .card{
+                flex-direction:column;
+                gap:15px;
+                align-items:flex-start;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <div class="sidebar">
+
+        <h2>🎓 Student Panel</h2>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'student_dashboard' %}">
+                    📊 Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'apply_leave' %}">
+                    📝 Apply Leave
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'fees_student' %}" class="active">
+                    💰 Fees
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'outing_student' %}">
+                    🚶 Outing
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'leave_status' %}">
+                    📄 Leave Status
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'student_room' %}">
+                    🏠 Room Info
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'feedback_submit' %}">
+                    💬 Feedback
+                </a>
+            </li>
+            <li><a href="{% url 'logout' %}">🚪Logout</a></li>
+
+        </ul>
+
+    </div>
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="main">
+
+        <h2>💰 My Fees</h2>
+
+        <!-- SUMMARY -->
+
+        <div class="summary">
+
+            <div class="box">
+                <h3>Total Fees</h3>
+                <p>₹{{ total }}</p>
+            </div>
+
+            <div class="box">
+                <h3>Paid</h3>
+                <p>₹{{ paid }}</p>
+            </div>
+
+            <div class="box">
+                <h3>Pending</h3>
+                <p>₹{{ pending }}</p>
+            </div>
+
+        </div>
+
+        <!-- FEES LIST -->
+
+        {% for fee in fees %}
+
+        <div class="card">
+
+            <div class="amount">
+                💵 ₹{{ fee.amount }}
+            </div>
+
+            <div class="status {{ fee.status }}">
+                {{ fee.status }}
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="empty">
+            No fee records found
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

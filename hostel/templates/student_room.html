@@ -1,0 +1,307 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Room</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Segoe UI', sans-serif;
+            background:#f4f7fb;
+        }
+
+        .container{
+            display:flex;
+            min-height:100vh;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#2c3e50;
+            color:white;
+            padding:22px 18px;
+            position:fixed;
+            top:0;
+            left:0;
+            overflow-y:auto;
+        }
+
+        .sidebar h2{
+            text-align:center;
+            margin-bottom:35px;
+            font-size:26px;
+            font-weight:700;
+            line-height:1.4;
+        }
+
+        .sidebar ul{
+            list-style:none;
+            padding:0;
+            margin:0;
+        }
+
+        .sidebar ul li{
+            margin-bottom:10px;
+        }
+
+        .sidebar ul li a{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:13px 15px;
+            color:#ecf0f1;
+            text-decoration:none;
+            border-radius:12px;
+            transition:0.3s;
+            font-size:16px;
+            font-weight:500;
+        }
+
+        .sidebar ul li a:hover{
+            background:#34495e;
+            transform:translateX(5px);
+        }
+
+        .sidebar ul li a.active{
+            background:#34495e;
+        }
+        /* ================= MAIN ================= */
+
+        .main{
+            margin-left:260px;
+            width:calc(100% - 260px);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:35px;
+        }
+
+        /* ================= CARD ================= */
+
+        .card{
+            width:420px;
+            background:white;
+            border-radius:22px;
+            padding:35px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.10);
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+        }
+
+        /* ================= AVATAR ================= */
+
+        .avatar{
+            width:95px;
+            height:95px;
+            border-radius:50%;
+            background:#3b82f6;
+            color:white;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:36px;
+            font-weight:bold;
+            margin:0 auto 22px;
+            box-shadow:0 4px 12px rgba(59,130,246,0.35);
+        }
+
+        .card h2{
+            margin-bottom:25px;
+            color:#1f2937;
+            font-size:28px;
+            font-weight:700;
+        }
+
+        /* ================= INFO ================= */
+
+        .info{
+            margin-top:20px;
+        }
+
+        .row{
+            background:#f8fafc;
+            padding:16px 18px;
+            border-radius:14px;
+            margin-bottom:16px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .label{
+            font-weight:600;
+            color:#6b7280;
+            font-size:15px;
+        }
+
+        .value{
+            font-weight:700;
+            color:#1f2937;
+            font-size:15px;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .btn{
+            margin-top:20px;
+            width:100%;
+            padding:13px;
+            border:none;
+            border-radius:12px;
+            background:#3b82f6;
+            color:white;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#2563eb;
+            transform:translateY(-2px);
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:768px){
+
+            .sidebar{
+                display:none;
+            }
+
+            .main{
+                margin-left:0;
+                width:100%;
+                padding:20px;
+            }
+
+            .card{
+                width:100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <div class="sidebar">
+
+        <h2>
+            🎓 Student Panel
+        </h2>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'student_dashboard' %}">
+                    📊 Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'apply_leave' %}">
+                    📝 Apply Leave
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'fees_student' %}">
+                    💰 Fees
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'outing_student' %}">
+                    🚶 Outing
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'leave_status' %}">
+                    📄 Leave Status
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'student_room' %}" class="active">
+                    🏠 Room Info
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'feedback_submit' %}">
+                    💬 Feedback
+                </a>
+            </li>
+            <li><a href="{% url 'logout' %}">🚪Logout</a></li>
+
+        </ul>
+
+    </div>
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="main">
+
+        <div class="card">
+
+            <!-- ================= AVATAR ================= -->
+
+            <div class="avatar">
+                {{ student.user.username|first|upper }}
+            </div>
+
+            <h2>🏠 My Room Details</h2>
+
+            <div class="info">
+
+                <div class="row">
+                    <span class="label">👤 Name</span>
+                    <span class="value">{{ student.user.username }}</span>
+                </div>
+
+                <div class="row">
+                    <span class="label">🏢 Room No</span>
+                    <span class="value">{{ student.room_no }}</span>
+                </div>
+
+                <div class="row">
+                    <span class="label">🆔 Hostel ID</span>
+                    <span class="value">{{ student.hostel_id }}</span>
+                </div>
+
+            </div>
+
+            <button class="btn">
+                👨 Student Profile
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

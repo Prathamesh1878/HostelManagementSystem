@@ -1,0 +1,447 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fees Management</title>
+
+<style>
+
+    *{
+        box-sizing:border-box;
+        margin:0;
+        padding:0;
+        font-family:'Segoe UI',sans-serif;
+    }
+
+    body{
+        background:#f4f7fb;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+        width:240px;
+        height:100vh;
+        background:#2c3e50;
+        color:white;
+        padding:20px;
+        position:fixed;
+        top:0;
+        left:0;
+    }
+
+    .sidebar-header{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:10px;
+        font-size:20px;
+        font-weight:bold;
+        margin-bottom:30px;
+    }
+
+    .sidebar-header .icon{
+        font-size:24px;
+    }
+
+    .sidebar ul{
+        list-style:none;
+        padding:0;
+    }
+
+
+    .sidebar ul li a{
+        display:block;
+        padding:12px;
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+        transition:0.3s;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active{
+        background:rgba(255,255,255,0.2);
+        transform:translateX(5px);
+    }
+
+    /* MAIN */
+    .main{
+        margin-left:240px;
+        padding:30px;
+        width:calc(100% - 240px);
+    }
+
+    h2{
+        margin-bottom:20px;
+        color:#2c3e50;
+    }
+
+    .info{
+        margin-bottom:10px;
+        font-weight:bold;
+        color:#444;
+    }
+
+
+    /* CSV UPLOAD */
+    .upload-box{
+        background:white;
+        padding:20px;
+        border-radius:14px;
+        margin-bottom:25px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .upload-box h3{
+        margin-bottom:15px;
+        color:#2c3e50;
+    }
+
+    .upload-form{
+        display:flex;
+        gap:15px;
+        flex-wrap:wrap;
+        align-items:center;
+    }
+
+    .upload-form input[type=file]{
+        padding:10px;
+        background:#f8fafc;
+        border:1px solid #ddd;
+        border-radius:8px;
+        flex:1;
+    }
+
+    .upload-btn{
+        padding:12px 20px;
+        background:#2563eb;
+        color:white;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        transition:0.3s;
+        font-weight:bold;
+    }
+
+    .upload-btn:hover{
+        background:#1d4ed8;
+    }
+
+    /* MESSAGE */
+    .msg{
+        background:#dcfce7;
+        color:#166534;
+        padding:12px;
+        border-radius:8px;
+        margin-bottom:20px;
+        font-weight:500;
+    }
+
+    /* TABLE */
+    .table-container{
+        overflow-x:auto;
+        background:white;
+        border-radius:14px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        min-width:900px;
+    }
+
+    th{
+        background:#3b82f6;
+        color:white;
+        padding:14px;
+        text-align:left;
+    }
+
+    td{
+        padding:14px;
+        border-bottom:1px solid #eee;
+    }
+
+    tr:hover{
+        background:#f9fafb;
+    }
+
+    /* STATUS */
+    .status{
+        padding:6px 12px;
+        border-radius:20px;
+        font-size:13px;
+        font-weight:bold;
+    }
+
+    .paid{
+        background:#dcfce7;
+        color:#16a34a;
+    }
+
+    .pending{
+        background:#fee2e2;
+        color:#dc2626;
+    }
+
+    .partial{
+        background:#fef3c7;
+        color:#d97706;
+    }
+
+    /* BUTTONS */
+    .btn{
+        border:none;
+        padding:8px 14px;
+        margin:2px;
+        border-radius:6px;
+        font-size:13px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    .paid-btn{
+        background:#22c55e;
+        color:white;
+    }
+
+    .paid-btn:hover{
+        background:#16a34a;
+    }
+
+    .empty{
+        text-align:center;
+        padding:20px;
+        color:gray;
+    }
+
+    .payment-input{
+        padding:8px;
+        width:120px;
+        border:1px solid #ddd;
+        border-radius:6px;
+        outline:none;
+    }
+
+    .payment-input:focus{
+        border-color:#2563eb;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+        .sidebar{
+            display:none;
+        }
+
+        .main{
+            margin-left:0;
+            width:100%;
+            padding:20px;
+        }
+
+        .upload-form{
+            flex-direction:column;
+            align-items:stretch;
+        }
+
+        .upload-btn{
+            width:100%;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="sidebar-header">
+        <span class="icon">⚙</span>
+        <span>Admin Panel</span>
+    </div>
+
+    <ul>
+        <li><a href="{% url 'admin_dashboard' %}">📊 Dashboard</a></li>
+        <li><a href="{% url 'mark_attendance' %}">📝 Attendance</a></li>
+        <li><a href="{% url 'room_info' %}">🏠 Room Info</a></li>
+        <li><a href="{% url 'leave_requests' %}">📄 Leave Requests</a></li>
+        <li><a href="{% url 'fees_admin' %}" class="active">💰 Fees</a></li>
+        <li><a href="{% url 'outing_admin' %}">🚪 Outing</a></li>
+        <li><a href="{% url 'feedback_admin' %}">💬 Feedback</a></li>
+        <li><a href="{% url 'bulk_upload' %}">📤 Bulk Upload</a></li>
+        <li><a href="{% url 'bulk_delete' %}">🗑 Bulk Delete</a></li>
+        <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h2>💰 Fees Management</h2>
+
+    {% if dept %}
+        <div class="info">
+            Department: {{ dept }}
+        </div>
+    {% endif %}
+
+    {% if cls %}
+        <div class="info">
+            Class: {{ cls }}
+        </div>
+    {% endif %}
+
+
+    <!-- CSV UPLOAD -->
+    <div class="upload-box">
+
+        <h3>📤 Upload Fees CSV</h3>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="msg">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+    <form method="POST"
+      enctype="multipart/form-data"
+      class="upload-form">
+
+    {% csrf_token %}
+
+    <input type="hidden"
+           name="upload_csv"
+           value="1">
+
+    <input type="file"
+           name="csv_file"
+           required>
+
+    <button type="submit"
+            class="upload-btn">
+
+        Upload CSV
+
+    </button>
+
+</form>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Student</th>
+                <th>Total Fees</th>
+                <th>Paid</th>
+                <th>Pending</th>
+                <th>Status</th>
+                <th>Add Payment</th>
+            </tr>
+
+            {% for fee in fees %}
+
+            <tr>
+
+                <td>
+                    👤 {{ fee.student.user.username }}
+                </td>
+
+                <td>
+                    ₹ {{ fee.total_amount }}
+                </td>
+
+                <td style="color:green;font-weight:bold;">
+                    ₹ {{ fee.paid_amount }}
+                </td>
+
+                <td style="color:red;font-weight:bold;">
+                    ₹ {{ fee.pending_amount }}
+                </td>
+
+                <td>
+
+                    {% if fee.status == "Paid" %}
+
+                        <span class="status paid">
+                            Paid
+                        </span>
+
+                    {% elif fee.status == "Partial" %}
+
+                        <span class="status partial">
+                            Partial
+                        </span>
+
+                    {% else %}
+
+                        <span class="status pending">
+                            Pending
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                            name="add_payment"
+                            value="1">
+
+                        <input type="hidden"
+                            name="fee_id"
+                            value="{{ fee.id }}">
+
+                        <input type="number"
+                            name="add_amount"
+                            class="payment-input"
+                            placeholder="Enter Amount"
+                            required>
+
+                        <button class="btn paid-btn">
+                            Add
+                        </button>
+
+</form>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="6" class="empty">
+
+                    No fee records available
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
